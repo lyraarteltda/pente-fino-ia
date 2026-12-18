@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pente-Fino IA · Maestros da IA</title>
+  <meta name="description" content="O trabalho da sua equipe conferido contra o seu padrão, documento por documento: o que falta em cada proposta, contrato ou resposta, com o trecho que prova e a mensagem pronta para cada pessoa. Tudo lido no seu navegador.">
+  <meta name="theme-color" content="#17181a">
+  <script src="gate-bootstrap.js"></script>
+  <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-next-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2317181a'/%3E%3Cg fill='%23d7dadd' stroke='%23121314' stroke-width='.8'%3E%3Cpath d='M6 19 27 9l1 3-21 9z'/%3E%3Cpath d='M6 19 28 16v3L6 21z'/%3E%3Cpath d='M6 19l20 6-1 3L6 21z'/%3E%3C/g%3E%3Cpath d='M22 11.5l5-2.4M23 18.2h5M22 24.6l4 1.2' stroke='%232140b8' stroke-width='2.4'/%3E%3Ccircle cx='7' cy='20' r='3.2' fill='%23c3c7cb' stroke='%23121314'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.2 11.8 20 3m-3.2 3.2 2.6 2.6M14.6 8.4l2.2 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4M15.5 16.5 20 12l-4.5-4.5M20 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seta-baixo" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 18.5 5.6 15A7.5 7.5 0 1 1 9 18.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></symbol>
+    <symbol id="i-pente" viewBox="0 0 48 48"><g fill="currentColor" stroke="#121314" stroke-width="1.1"><path d="M9 29 42 13l2 4L11 33z"/><path d="M9 29 45 25v4.5L10 33z"/><path d="M9 29l33 9-1.6 4L9.5 33z"/></g><path d="M33 17.3l1.4-.7 1 .9 1.4-.7 1 .9 1.4-.7 1 .9M35 25.5h1.6l.8 1 1.6-.1.8 1 1.6-.1M33.5 37.6l1.5.4.6 1.2 1.5.4.6 1.2 1.5.4" fill="none" stroke="#121314" stroke-width=".9"/><circle cx="11" cy="31" r="5" fill="#c3c7cb" stroke="#121314" stroke-width="1.3"/><path d="M8.5 31h5" stroke="#121314" stroke-width="1.4"/></symbol>
+  </svg>
+
+  <!-- PORTARIA: verificação de membro (gate compartilhado em gate.maestrosdaia.com) -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate">
+      <div class="gate-bench on-granito">
+        <p class="kicker">Bancada de inspeção · Comunidade Maestros da IA</p>
+        <h1>Pente-Fino IA</h1>
+        <p class="lede">O trabalho da sua equipe conferido contra o seu padrão, documento por documento. Você define o que toda proposta, contrato ou resposta precisa ter; a ferramenta confere o lote inteiro, mostra o trecho que prova cada item e escreve a cobrança de cada pessoa.</p>
+        <div id="gate-pente" class="pente gate-pente" aria-hidden="true"></div>
+        <ul class="gate-legenda" aria-label="Como ler o pente">
+          <li><span class="amostra ok"></span>cumprido</li>
+          <li><span class="amostra parcial"></span>em parte</li>
+          <li><span class="amostra falta"></span>faltando</li>
+          <li><span class="amostra semprova"></span>sem prova: confira</li>
+        </ul>
+      </div>
+      <div class="panel gate-panel">
+        <span class="parafuso" aria-hidden="true"></span><span class="parafuso" aria-hidden="true"></span><span class="parafuso" aria-hidden="true"></span><span class="parafuso" aria-hidden="true"></span>
+        <h2>Entrar na bancada</h2>
+        <p>Os documentos são lidos aqui, no seu navegador. Para a IA vão só os trechos de texto, com CPF, cartões, senhas, chaves, e-mails e telefones ocultos.</p>
+        <p class="community-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg>Exclusivo para membros da Comunidade Maestros da IA</p>
+
+        <form id="gate-form" class="gate-form" novalidate>
+          <p class="gate-checking-note" aria-live="polite">Conferindo o seu acesso…</p>
+          <div class="form-group">
+            <label for="gate-email">Seu e-mail cadastrado</label>
+            <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email" inputmode="email">
+          </div>
+          <div class="form-group">
+            <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel" inputmode="tel">
+          </div>
+          <p class="gate-or hint">Basta um dos dois.</p>
+          <button type="submit" id="gate-submit" class="btn-primary btn-wide">
+            <span class="btn-text">Verificar acesso</span>
+            <span class="btn-loading">Verificando…</span>
+          </button>
+          <p id="gate-error" class="error-message" role="alert"></p>
+        </form>
+
+        <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAVE (BYOK): opcional. Os itens de regra são conferidos sem ela. -->
+  <div id="key-screen" class="screen">
+    <div class="keywrap">
+      <div class="panel key-panel">
+        <p class="kicker">Antes de começar · a sua chave</p>
+        <h2>A sua chave da OpenRouter (opcional)</h2>
+        <p>Sem chave, a ferramenta confere sozinha os itens de regra: frase obrigatória ou proibida, data, valor em R$, prazo, CNPJ e CPF com os dígitos conferidos, contato, link e número de palavras. Com a chave, a IA confere também os itens de julgamento («o escopo está claro?», «tem próximo passo?»), sempre com o trecho do documento que prova. A chave fica só neste navegador e vai direto para a OpenRouter.</p>
+
+        <div id="key-inputs" class="key-inputs"></div>
+
+        <div class="form-group">
+          <label for="key-model-select">Modelo que confere os documentos</label>
+          <select id="key-model-select"></select>
+          <p class="hint">Dá para trocar depois. Há modelos grátis no fim da lista.</p>
+        </div>
+
+        <div class="key-actions">
+          <button id="key-continue" class="btn-primary" type="button" disabled>Entrar com a chave</button>
+          <button id="key-skip" class="btn-secondary" type="button">Seguir sem chave</button>
+        </div>
+
+        <details class="key-info">
+          <summary>Como consigo uma chave da OpenRouter?</summary>
+          <div class="key-info-content">
+            <p>Entre em <strong>openrouter.ai/keys</strong>, crie uma conta e clique em <em>Create Key</em>. Uma chave alcança Claude, GPT, Gemini, DeepSeek e os modelos grátis.</p>
+            <p>Conferir 20 propostas costuma custar centavos de dólar nos modelos baratos. Os modelos grátis têm limite de uso por minuto e o provedor pode guardar o texto enviado.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- A BANCADA -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-pente"/></svg>
+        <div>
+          <p class="brand-name">Pente-Fino IA</p>
+          <p class="brand-sub">Bancada de inspeção da equipe</p>
+        </div>
+      </div>
+      <nav class="stations" aria-label="Etapas">
+        <button type="button" class="station-tab" data-step="1"><span class="st-num">01</span><span class="st-label">O padrão</span></button>
+        <button type="button" class="station-tab" data-step="2"><span class="st-num">02</span><span class="st-label">O lote</span></button>
+        <button type="button" class="station-tab" data-step="3"><span class="st-num">03</span><span class="st-label">A conferência</span></button>
+      </nav>
+      <div class="header-right">
+        <button id="manage-keys-btn" class="btn-chip" type="button"><svg aria-hidden="true"><use href="#i-key"/></svg><span id="key-chip-label">Chave e modelo</span></button>
+        <a class="btn-icon" href="about.html" title="Sobre o Pente-Fino IA" aria-label="Sobre o Pente-Fino IA"><svg aria-hidden="true"><use href="#i-help"/></svg></a>
+        <button id="logout-btn" class="btn-icon" type="button" title="Sair" aria-label="Sair"><svg aria-hidden="true"><use href="#i-exit"/></svg></button>
+      </div>
+    </header>
+
+    <main class="bench">
+      <!-- ESTAÇÃO 01: O PADRÃO -->
+      <section id="step-1" class="station" data-step-panel="1" aria-labelledby="t-step-1">
+        <header class="station-head">
+          <p class="station-num">Estação 01</p>
+          <h2 id="t-step-1">O padrão</h2>
+          <p class="station-lede">O que todo documento precisa ter. Comece por um modelo pronto, escreva o seu ou deixe a IA tirar os itens do procedimento que a sua empresa já tem. Cada item é uma lâmina do pente.</p>
+        </header>
+        <div class="station-grid padrao-grid">
+          <aside class="panel fontes" aria-label="Escolher o padrão">
+            <h3>Seus padrões</h3>
+            <ul id="meus-padroes" class="lista-padroes"></ul>
+            <h3>Modelos prontos</h3>
+            <p class="hint">Escolher um modelo cria uma cópia sua, que você ajusta à vontade.</p>
+            <ul id="modelos" class="lista-padroes"></ul>
+            <h3>Do seu procedimento</h3>
+            <p class="hint">Escolha o POP, o manual ou o roteiro (PDF, Word ou texto). A IA escreve os itens, cada um com o trecho do seu documento que o justifica.</p>
+            <div class="pop-box">
+              <label class="btn-secondary file-btn"><svg aria-hidden="true"><use href="#i-file"/></svg>Escolher o procedimento<input type="file" id="pop-input" accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md,.html,.htm"></label>
+              <p id="pop-arquivo" class="pop-arquivo" hidden></p>
+              <div class="form-group">
+                <label for="pop-tipo">Para conferir que tipo de documento?</label>
+                <select id="pop-tipo"></select>
+              </div>
+              <button id="pop-btn" class="btn-secondary" type="button" disabled>Escrever o padrão com a IA</button>
+              <p id="pop-status" class="hint" aria-live="polite"></p>
+            </div>
+            <h3>Importar</h3>
+            <label class="btn-secondary file-btn"><svg aria-hidden="true"><use href="#i-up"/></svg>Abrir um padrão (.json)<input type="file" id="import-input" accept=".json,application/json"></label>
+          </aside>
+
+          <div class="panel editor" id="editor">
+            <div id="editor-vazio">
+              <h3>Nenhum padrão aberto</h3>
+              <p>Escolha um modelo pronto, abra um dos seus ou escreva um a partir do seu procedimento.</p>
+              <div class="exemplo">
+                <p><strong>Primeira vez?</strong> Veja a ferramenta funcionando antes de trazer os seus documentos: o exemplo cria o padrão «Proposta comercial» e põe no lote 6 propostas de 3 vendedores de uma empresa fictícia, uma delas escaneada.</p>
+                <button id="exemplo-btn" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Carregar o exemplo</button>
+              </div>
+            </div>
+            <div id="editor-corpo" hidden>
+              <div class="editor-head">
+                <div class="form-group">
+                  <label for="pad-nome">Nome do padrão</label>
+                  <input type="text" id="pad-nome" maxlength="80" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="pad-tipo">Tipo de documento</label>
+                  <select id="pad-tipo"></select>
+                </div>
+              </div>
+              <p id="pad-resumo" class="editor-resumo"></p>
+              <div id="pente-padrao" class="pente" aria-hidden="true"></div>
+              <ol id="laminas" class="laminas"></ol>
+              <div id="sem-fonte" class="sem-fonte" hidden>
+                <h3>A IA sugeriu, mas não achei no seu procedimento</h3>
+                <p>O trecho que a IA citou para estes itens não está no documento que você mandou. Eles ficaram de fora; inclua só se fizer sentido.</p>
+                <ul id="sem-fonte-lista"></ul>
+              </div>
+              <div class="editor-acoes">
+                <button id="item-add" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar item</button>
+                <span class="spacer"></span>
+                <button id="pad-json" class="btn-ghost" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Baixar o padrão (.json)</button>
+                <button id="pad-skill" class="btn-ghost" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Baixar como skill do Claude Code</button>
+                <button id="pad-excluir" class="btn-ghost danger" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir este padrão</button>
+              </div>
+              <p id="pad-erro" class="error-message" role="alert"></p>
+              <div class="form-actions">
+                <button id="pad-seguir" class="btn-primary" type="button">Usar este padrão no lote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESTAÇÃO 02: O LOTE -->
+      <section id="step-2" class="station" data-step-panel="2" aria-labelledby="t-step-2" hidden>
+        <header class="station-head">
+          <p class="station-num">Estação 02</p>
+          <h2 id="t-step-2">O lote</h2>
+          <p class="station-lede">Os documentos da equipe que você quer conferir. Uma pasta por pessoa já diz quem fez cada um; dá para escrever o nome na tabela também.</p>
+        </header>
+        <div class="station-grid lote-grid">
+          <div>
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="drop-hint">
+              <svg aria-hidden="true" width="40" height="40"><use href="#i-folder"/></svg>
+              <h3>Arraste os documentos ou pastas aqui</h3>
+              <p id="drop-hint">PDF (inclusive escaneado), Word (.docx), planilhas (.xlsx, .csv), apresentações (.pptx), textos (.txt, .md), páginas (.html) e fotos de documentos. Arraste uma pasta por pessoa e o nome da pasta vira o responsável.</p>
+              <div class="drop-acoes">
+                <label class="btn-secondary file-btn"><svg aria-hidden="true"><use href="#i-file"/></svg>Escolher arquivos<input type="file" id="files-input" multiple accept=".pdf,.docx,.pptx,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.html,.htm,.jpg,.jpeg,.png,.webp,.json,.vtt,.srt"></label>
+                <label class="btn-secondary file-btn"><svg aria-hidden="true"><use href="#i-folder"/></svg>Escolher uma pasta<input type="file" id="folder-input" webkitdirectory multiple></label>
+              </div>
+            </div>
+            <details class="colar on-granito">
+              <summary>Colar um texto (e-mail, mensagem, resposta)</summary>
+              <div class="panel colar-box">
+                <div class="colar-linha">
+                  <div class="form-group">
+                    <label for="colar-nome">Nome do documento</label>
+                    <input type="text" id="colar-nome" maxlength="80" placeholder="Resposta ao cliente Silva">
+                  </div>
+                  <div class="form-group">
+                    <label for="colar-resp">Quem fez</label>
+                    <input type="text" id="colar-resp" maxlength="60" list="pessoas-lista" placeholder="Nome da pessoa">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="colar-texto">Texto</label>
+                  <textarea id="colar-texto" rows="7"></textarea>
+                </div>
+                <button id="colar-btn" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Pôr no lote</button>
+              </div>
+            </details>
+            <p id="drop-status" class="drop-status" aria-live="polite"></p>
+            <div id="lote-vazio" class="lote-vazio">
+              <p>Nenhum documento no lote ainda.</p>
+              <p id="exemplo-lote" hidden>Quer ver antes com documentos de mentira? <button id="exemplo-btn-2" class="link-btn" type="button">Carregar as 6 propostas de exemplo</button></p>
+            </div>
+            <div id="lote-tabela-wrap" class="tabela-wrap" hidden>
+              <table class="tabela" id="lote-tabela">
+                <caption class="sr-only">Documentos do lote</caption>
+                <thead><tr><th scope="col">Documento</th><th scope="col">Quem fez</th><th scope="col">Palavras</th><th scope="col"><span class="sr-only">Tirar</span></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <datalist id="pessoas-lista"></datalist>
+          </div>
+
+          <div class="lote-lado">
+            <div id="ocr-box" class="panel ocr-box" hidden>
+              <h3>Páginas escaneadas</h3>
+              <p id="ocr-desc"></p>
+              <div class="form-group">
+                <label for="vision-model-select">Modelo que lê a imagem</label>
+                <select id="vision-model-select"></select>
+              </div>
+              <div class="form-actions">
+                <button id="ocr-btn" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-scan"/></svg>Transcrever as páginas</button>
+                <button id="ocr-stop" class="btn-ghost" type="button" hidden>Parar</button>
+              </div>
+              <p id="ocr-status" class="hint" aria-live="polite"></p>
+            </div>
+
+            <div class="panel prep" id="prep">
+              <h3>Antes de conferir</h3>
+              <p id="prep-padrao"></p>
+              <ul class="prep-lista" id="prep-lista"></ul>
+              <label class="check"><input type="checkbox" id="opt-segunda" checked>Segunda leitura dos itens que ficarem faltando, antes de cobrar alguém (recomendado)</label>
+              <p id="prep-modelo" class="hint"></p>
+              <div class="form-actions">
+                <button id="conferir-btn" class="btn-primary" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Conferir o lote</button>
+                <button id="parar-btn" class="btn-danger" type="button" hidden><svg aria-hidden="true"><use href="#i-stop"/></svg>Parar</button>
+              </div>
+              <div id="progresso" class="progresso" hidden>
+                <div class="barra"><span id="progresso-barra"></span></div>
+                <p id="progresso-texto" class="progresso-texto" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="lote-voltar" class="btn-secondary" type="button">Voltar ao padrão</button>
+          <button id="lote-ver" class="btn-secondary" type="button" hidden>Ver a conferência</button>
+        </div>
+      </section>
+
+      <!-- ESTAÇÃO 03: A CONFERÊNCIA -->
+      <section id="step-3" class="station" data-step-panel="3" aria-labelledby="t-step-3" hidden>
+        <header class="station-head">
+          <p class="station-num">Estação 03</p>
+          <h2 id="t-step-3">A conferência</h2>
+          <p class="station-lede" id="conf-lede"></p>
+        </header>
+
+        <div class="panel leitura">
+          <div>
+            <div class="leitura-head">
+              <p class="kicker">Conformidade do lote</p>
+              <span id="leitura-num" class="leitura-num mono"></span>
+            </div>
+            <div id="paquimetro" class="paquimetro" role="img"></div>
+            <div class="contagens" id="contagens"></div>
+          </div>
+          <div>
+            <p class="kicker">O pente: cada lâmina é um item do padrão</p>
+            <div id="pente-lote" class="pente" aria-hidden="true"></div>
+            <ul class="pente-legenda" aria-label="Como ler o pente">
+              <li><span class="amostra ok"></span>sempre cumprido</li>
+              <li><span class="amostra parcial"></span>às vezes falha</li>
+              <li><span class="amostra falta"></span>falha na maioria</li>
+              <li><span class="amostra semprova"></span>só sem prova</li>
+            </ul>
+          </div>
+        </div>
+        <div id="aviso-padrao" class="aviso-padrao" hidden></div>
+        <p id="confira-antes" class="confira-antes" hidden></p>
+
+        <div class="abas" role="tablist" aria-label="Ver a conferência">
+          <button type="button" class="aba" role="tab" id="aba-doc-btn" aria-controls="aba-doc" aria-selected="true">Por documento</button>
+          <button type="button" class="aba" role="tab" id="aba-item-btn" aria-controls="aba-item" aria-selected="false" tabindex="-1">Por item</button>
+          <button type="button" class="aba" role="tab" id="aba-pessoa-btn" aria-controls="aba-pessoa" aria-selected="false" tabindex="-1">Cobranças</button>
+          <button type="button" class="aba" role="tab" id="aba-hist-btn" aria-controls="aba-hist" aria-selected="false" tabindex="-1">Histórico</button>
+        </div>
+        <div id="aba-doc" class="aba-painel" role="tabpanel" aria-labelledby="aba-doc-btn">
+          <div class="docs-grid">
+            <div>
+              <label class="check docs-filtro"><input type="checkbox" id="so-problemas">Só os que não passam</label>
+              <ul id="lista-docs" class="lista-docs"></ul>
+            </div>
+            <div id="doc-detalhe"></div>
+          </div>
+        </div>
+        <div id="aba-item" class="aba-painel" role="tabpanel" aria-labelledby="aba-item-btn" hidden></div>
+        <div id="aba-pessoa" class="aba-painel" role="tabpanel" aria-labelledby="aba-pessoa-btn" hidden>
+          <div class="cobranca-opcoes">
+            <div class="form-group">
+              <span class="label" id="tom-label">Tom da mensagem</span>
+              <div class="segmentado" role="group" aria-labelledby="tom-label">
+                <button type="button" data-tom="direto" aria-pressed="true">Direto</button>
+                <button type="button" data-tom="gentil" aria-pressed="false">Gentil</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cob-prazo">Prazo para ajustar (opcional)</label>
+              <input type="text" id="cob-prazo" maxlength="40" placeholder="sexta-feira">
+            </div>
+          </div>
+          <p class="hint">Na mensagem entra só o que foi confirmado: pela regra, pela IA com o trecho conferido ou pelo seu ajuste. Item «sem prova» nunca entra.</p>
+          <div id="pessoas" class="pessoas"></div>
+        </div>
+        <div id="aba-hist" class="aba-painel" role="tabpanel" aria-labelledby="aba-hist-btn" hidden></div>
+
+        <div class="panel exportar">
+          <h3>Levar a conferência</h3>
+          <p>O relatório e a planilha saem com CPF, cartões, senhas, chaves, e-mails e telefones ocultos.</p>
+          <div class="exportar-botoes">
+            <button id="dl-relatorio" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Relatório (.html)</button>
+            <button id="dl-csv" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Planilha (.csv)</button>
+            <button id="dl-cobrancas" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Mensagens (.txt)</button>
+            <button id="dl-skill" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Padrão como skill do Claude Code</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="conf-lote" class="btn-secondary" type="button">Voltar ao lote</button>
+          <button id="conf-novo" class="btn-secondary" type="button">Começar um lote novo</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Pente-Fino IA · Maestros da IA · Os seus documentos são lidos só neste navegador.</p>
+      <p class="footer-links"><a href="privacy-policy.html">Privacidade</a><a href="data-deletion.html">Exclusão de dados</a><a href="about.html">Sobre</a><button id="wipe-btn" class="link-btn" type="button">Apagar meus dados deste navegador</button></p>
+    </footer>
+  </div>
+
+  <!-- Chave e modelo -->
+  <div id="key-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-box panel">
+      <div class="modal-head">
+        <h3 id="key-modal-title">Chave e modelo</h3>
+        <button id="modal-close" class="btn-icon" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group">
+        <label for="model-select-modal">Modelo que confere os documentos</label>
+        <select id="model-select-modal"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary" type="button">Pronto</button>
+        <button id="modal-clear" class="btn-danger" type="button">Apagar a chave deste navegador</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="pente-engine.js"></script>
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
